@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nibepo Aike · Mesa de copys",
+  title: "FetenSystem",
   description:
     "Interfaz interna para revisar estrategias del mes y aprobar copys hacia Airtable",
 };

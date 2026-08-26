@@ -16,10 +16,9 @@ export default function LoginPage({
   return (
     <main className="flex min-h-screen items-center justify-center bg-bg px-6">
       <div className="w-full max-w-sm rounded-2xl bg-surface p-8 text-center shadow-card">
-        <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white">
-          <Icon name="edit_note" className="text-2xl" />
-        </span>
-        <h1 className="mb-1 text-lg font-semibold text-ink">Mesa de copys</h1>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/feten-logo.png" alt="Fetén" className="mx-auto mb-5 h-8 w-auto" />
+        <h1 className="mb-1 text-lg font-semibold text-ink">FetenSystem</h1>
         <p className="mb-6 text-sm text-ink/60">Iniciá sesión para continuar.</p>
 
         {message && (

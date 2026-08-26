@@ -28,11 +28,9 @@ export function Sidebar({ brandId, onBrandChange }: SidebarProps) {
 
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-ink/10 bg-surface px-4 py-6">
-      <div className="mb-6 flex items-center gap-2 px-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white">
-          <Icon name="edit_note" className="text-xl" />
-        </span>
-        <span className="text-base font-semibold text-ink">Mesa de copys</span>
+      <div className="mb-6 px-2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/feten-logo.png" alt="Fetén" className="h-7 w-auto" />
       </div>
 
       <nav className="mb-6 flex flex-col gap-1">
