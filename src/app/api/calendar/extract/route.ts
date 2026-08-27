@@ -1,8 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-// @ts-expect-error — pdf-parse no trae tipos, y su index.js corre un test
-// de archivo de ejemplo si se importa el paquete tal cual: hay que apuntar
-// directo al módulo interno para evitar eso.
-import pdfParse from "pdf-parse/lib/pdf-parse.js";
 import { callClaude } from "@/lib/anthropic";
 import { getBrand } from "@/config/brands";
 import { requireSession } from "@/lib/auth";
@@ -52,28 +48,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "No autenticado" }, { status: 401 });
   }
 
-  const form = await req.formData().catch(() => null);
-  const file = form?.get("file");
-  const brandId = form?.get("brandId")?.toString();
-  const plataforma = form?.get("plataforma")?.toString() || "";
+  const body = await req.json().catch(() => null);
+  const pdfText = body?.text?.toString() || "";
+  const brandId = body?.brandId?.toString();
+  const plataforma = body?.plataforma?.toString() || "";
 
-  if (!form || !(file instanceof Blob)) {
-    return NextResponse.json({ error: "Falta el archivo PDF" }, { status: 400 });
+  if (!pdfText) {
+    return NextResponse.json({ error: "Falta el texto del PDF" }, { status: 400 });
   }
 
   const brand = getBrand(brandId);
 
   try {
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    // Se manda solo el TEXTO del PDF a Claude, no el archivo entero — un PDF
-    // exportado de Slides con fotos en cada diapositiva puede pesar varios
-    // MB y superar el límite de tamaño de la API de Claude (413), mientras
-    // que el texto (fecha/hora/formato/objetivo) pesa una fracción.
-    const { text: pdfText } = await pdfParse(buffer);
-
-    if (!pdfText || pdfText.trim().length < 20) {
+    // El texto ya se extrae en el navegador (src/lib/pdfTextClient.ts) antes
+    // de llegar acá — un PDF exportado de Slides con fotos en cada
+    // diapositiva puede pesar varios MB y superar el límite de tamaño de
+    // body de las Serverless Functions de Vercel (413) si se mandara entero.
+    if (pdfText.trim().length < 20) {
       throw new Error(
         "No se pudo leer texto de este PDF — puede ser un PDF de solo imágenes (sin texto seleccionable). Probá exportando la presentación de nuevo desde Google Slides como PDF."
       );

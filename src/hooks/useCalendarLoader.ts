@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DEFAULT_BRAND_ID } from "@/config/brands";
+import { extractPdfText } from "@/lib/pdfTextClient";
 import type { CalendarEventDraft } from "@/types/calendarEvent";
 
 type CreateResult = { ok: true; eventId: string } | { ok: false; error: string };
@@ -28,14 +29,12 @@ export function useCalendarLoader() {
     setError(null);
     setResults(null);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("brandId", brandId);
-      formData.append("plataforma", plataforma);
+      const text = await extractPdfText(file);
 
       const res = await fetch("/api/calendar/extract", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, brandId, plataforma }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Error extrayendo el calendario");
