@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 /** Sesión de quien está logueado (Google). Se usa solo para mostrarla en la UI. */
 export function useSession() {
   const [name, setName] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -10,6 +11,7 @@ export function useSession() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         setName(data?.name ?? null);
+        setEmail(data?.email ?? null);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -19,5 +21,5 @@ export function useSession() {
     window.location.href = "/login";
   }
 
-  return { name, loading, logout };
+  return { name: name ?? email, loading, logout };
 }
