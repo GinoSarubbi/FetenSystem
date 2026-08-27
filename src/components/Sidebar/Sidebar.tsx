@@ -24,7 +24,7 @@ const NAV_LINKS = [
  */
 export function Sidebar({ brandId, onBrandChange }: SidebarProps) {
   const pathname = usePathname();
-  const { email, logout } = useSession();
+  const { logout, name } = useSession();
 
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-ink/10 bg-surface px-4 py-6">
@@ -85,7 +85,7 @@ export function Sidebar({ brandId, onBrandChange }: SidebarProps) {
       </nav>
 
       <div className="mt-auto flex flex-col gap-2 border-t border-ink/10 pt-4">
-        {email && <p className="truncate px-2 text-xs text-ink/50">{email}</p>}
+        {name && <p className="truncate px-2 text-xs text-ink/50">Bienvenido, {name}</p>}
         <button
           type="button"
           onClick={logout}
