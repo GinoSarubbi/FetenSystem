@@ -8,3 +8,6 @@ out
 
 # Memoria/contexto de agentes — solo local, no se sube al repo
 agents/
+
+# Bitácora de trabajo de Claude — solo local, no se sube al repo
+README.cloude
