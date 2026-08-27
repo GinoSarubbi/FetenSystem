@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { callClaude } from "@/lib/anthropic";
+import { callClaude, MODEL_HAIKU } from "@/lib/anthropic";
 import { getBrand } from "@/config/brands";
 import { requireSession } from "@/lib/auth";
 import type { CalendarEventDraft } from "@/types/calendarEvent";
@@ -92,7 +92,7 @@ Reglas importantes:
 
     const userText = `Extraé el calendario de contenido del siguiente texto (extraído de un PDF, el orden y los saltos de línea pueden estar desordenados por diapositiva) y devolvé el array JSON como se indicó:\n\n${pdfText}`;
 
-    const raw = await callClaude(system, userText, 8000);
+    const raw = await callClaude(system, userText, 8000, MODEL_HAIKU);
     const rawEvents = parseEventsFromClaude(raw);
 
     const events: CalendarEventDraft[] = rawEvents.map((e: any) => ({

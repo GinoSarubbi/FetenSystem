@@ -1,10 +1,12 @@
 const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
 const MODEL = "claude-sonnet-5";
+export const MODEL_HAIKU = "claude-haiku-4-5-20251001";
 
 export async function callClaude(
   system: string,
   userMessage: string,
-  maxTokens = 1200
+  maxTokens = 1200,
+  model: string = MODEL
 ): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
@@ -19,7 +21,7 @@ export async function callClaude(
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      model: MODEL,
+      model,
       max_tokens: maxTokens,
       system,
       messages: [{ role: "user", content: userMessage }],
