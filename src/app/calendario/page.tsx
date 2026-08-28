@@ -1,11 +1,14 @@
 "use client";
 
 import { useCalendarLoader } from "@/hooks/useCalendarLoader";
+import { useCalendarPreview } from "@/hooks/useCalendarPreview";
+import { getBrand } from "@/config/brands";
 import { Sidebar } from "@/components/Sidebar";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { CalendarUploadForm } from "@/components/CalendarUploadForm";
 import { CalendarEventList } from "@/components/CalendarEventList";
 import { CalendarResultBanner } from "@/components/CalendarResultBanner";
+import { CalendarPreview } from "@/components/CalendarPreview";
 
 export default function CalendarioPage() {
   const {
@@ -25,6 +28,7 @@ export default function CalendarioPage() {
     extract,
     createEvents,
   } = useCalendarLoader();
+  const { embedUrl, loading: loadingPreview } = useCalendarPreview(brandId);
 
   return (
     <div className="flex min-h-screen bg-bg">
@@ -55,6 +59,12 @@ export default function CalendarioPage() {
           {error && <ErrorBanner message={error} />}
 
           {results && <CalendarResultBanner results={results} />}
+
+          <CalendarPreview
+            embedUrl={embedUrl}
+            loading={loadingPreview}
+            brandLabel={getBrand(brandId).label}
+          />
 
           <CalendarEventList
             events={events}
